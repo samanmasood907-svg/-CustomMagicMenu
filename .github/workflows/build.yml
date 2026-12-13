@@ -1,0 +1,17 @@
+name: Build Custom Magic Menu
+on: [push]
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile dylib for iOS
+        run: |
+          clang++ -arch arm64 -isysroot $(xcrun --sdk iphoneos --show-sdk-path) \
+          -miphoneos-version-min=14.0 -dynamiclib -std=c++17 \
+          -undefined dynamic_lookup \
+          main.cpp -o Menyoo.shv.dylib
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Menyoo-Custom
+          path: Menyoo.shv.dylib
